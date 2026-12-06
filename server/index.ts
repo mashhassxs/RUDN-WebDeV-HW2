@@ -39,9 +39,14 @@ app.get("/cards", (req, res) => {
 app.post("/cards", (req, res) => {
   const { title } = req.body;
 
+  if (!title || typeof title !== "string" || !title.trim()) {
+    res.status(400).json({ error: "title обязателен и не может быть пустым" });
+    return;
+  }
+
   const newCard: Card = {
     id: String(Date.now()),
-    title,
+    title: title.trim(),
     isDone: false,
     isUrgent: false,
   };
