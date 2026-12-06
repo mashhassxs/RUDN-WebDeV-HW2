@@ -66,6 +66,10 @@ app.delete("/cards/:id", (req, res) => {
   res.status(200).json(deleted);
 });
 
+app.use((req, res) => {
+  res.status(404).json({ error: `Такого пути нет: ${req.method} ${req.url}` });
+});
+
 app.listen(3001, () => {
   console.log("Сервер запущен: http://localhost:3001");
 });
