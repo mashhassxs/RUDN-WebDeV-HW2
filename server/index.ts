@@ -2,7 +2,16 @@ import express from "express";
 
 const app = express();
 
-const cards = [
+app.use(express.json());
+
+type Card = {
+  id: string;
+  title: string;
+  isDone: boolean;
+  isUrgent?: boolean;
+};
+
+const cards: Card[] = [
   {
     id: "1",
     title: "Спроектировать структуру доски",
@@ -25,6 +34,19 @@ const cards = [
 
 app.get("/cards", (req, res) => {
   res.json(cards);
+});
+
+app.post("/cards", (req, res) => {
+  const { title } = req.body;
+
+  const newCard: Card = {
+    id: String(Date.now()),
+    title,
+    isDone: false,
+    isUrgent: false,
+  };
+  cards.push(newCard);
+  res.status(201).json(newCard);
 });
 
 app.listen(3001, () => {
