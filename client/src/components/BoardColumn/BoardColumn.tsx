@@ -11,11 +11,9 @@ export function BoardColumn(props: Props) {
     <section className={styles.column}>
       <h2 className={styles.title}>К выполнению</h2>
       <div className={styles.cards}>
-        {props.cards.map(card => 
-        <BoardCard 
-          title={card.title} 
-          isDone={card.isDone} 
-          />)}
+        {props.cards.map((card) => (
+          <BoardCard key={card.id} title={card.title} isDone={card.isDone} />
+        ))}
       </div>
     </section>
   );
