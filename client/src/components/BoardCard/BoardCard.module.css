@@ -16,3 +16,16 @@
   opacity: 0.5;
   text-decoration: line-through;
 }
+
+.deleteBtn {
+  display: block;
+  margin-top: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
