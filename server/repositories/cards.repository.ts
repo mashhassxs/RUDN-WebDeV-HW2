@@ -17,10 +17,20 @@ function toCard(row: CardRow): Card {
   };
 }
 
-export async function findAll(): Promise<Card[]> {
-  const result = await pool.query<CardRow>(
-    "SELECT id, title, is_done, is_urgent FROM cards ORDER BY created_at DESC",
-  );
+type CardFilters = {
+  isDone?: boolean;
+};
+
+export async function findAll(filters: CardFilters = {}): Promise<Card[]> {
+  const result =
+    filters.isDone === undefined
+      ? await pool.query<CardRow>(
+          "SELECT id, title, is_done, is_urgent FROM cards ORDER BY created_at DESC",
+        )
+      : await pool.query<CardRow>(
+          "SELECT id, title, is_done, is_urgent FROM cards WHERE is_done = $1 ORDER BY created_at DESC",
+          [filters.isDone],
+        );
 
   return result.rows.map(toCard);
 }

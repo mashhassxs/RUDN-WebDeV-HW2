@@ -19,3 +19,13 @@
   align-items: center;
   gap: 12px;
 }
+
+.filterBtn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font: inherit;
+  cursor: pointer;
+}
