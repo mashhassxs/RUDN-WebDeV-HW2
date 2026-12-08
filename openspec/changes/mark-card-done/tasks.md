@@ -1,6 +1,6 @@
 ## 1. Сервис
 
-- [ ] 1.1 Добавить `setDone` в `server/services/cards.service.ts` и убедиться поиском, что в файле нет `req`, `res` и `status`
+- [x] 1.1 Добавить `setDone` в `server/services/cards.service.ts` и убедиться поиском, что в файле нет `req`, `res` и `status`
 
 ## 2. HTTP
 

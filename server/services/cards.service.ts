@@ -46,3 +46,14 @@ export async function remove(id: string): Promise<Card | null> {
   const deleted = cards.splice(index, 1)[0];
   return deleted ?? null;
 }
+
+export async function setDone(id: string, isDone: boolean): Promise<Card | null> {
+  const card = cards.find((item) => item.id === id);
+
+  if (!card) {
+    return null;
+  }
+
+  card.isDone = isDone;
+  return card;
+}
