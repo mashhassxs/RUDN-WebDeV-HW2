@@ -28,14 +28,20 @@ export async function remove(req: Request<{ id: string }>, res: Response) {
     return;
   }
 
-  const deleted = await cardsService.remove(id);
+  const user = currentUser(req);
+  const result = await cardsService.remove(id, user.id, user.role);
 
-  if (!deleted) {
+  if (result === "not-found") {
     res.status(404).json({ error: "Карточка не найдена" });
     return;
   }
 
-  res.status(200).json(deleted);
+  if (result === "forbidden") {
+    res.status(403).json({ error: "Удалять можно только свои карточки" });
+    return;
+  }
+
+  res.status(204).end();
 }
 
 export async function setDone(req: Request<{ id: string }>, res: Response) {
