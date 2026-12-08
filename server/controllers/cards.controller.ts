@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { currentUser } from "../middleware/requireAuth.ts";
 import * as cardsService from "../services/cards.service.ts";
 
 export async function getAll(req: Request, res: Response) {
@@ -7,8 +8,8 @@ export async function getAll(req: Request, res: Response) {
 }
 
 export async function create(req: Request, res: Response) {
-  const { title } = req.body;
-  const card = await cardsService.create(title.trim());
+  const user = currentUser(req);
+  const card = await cardsService.create(req.body.title.trim(), user.id);
   res.status(201).json(card);
 }
 
@@ -27,14 +28,20 @@ export async function remove(req: Request<{ id: string }>, res: Response) {
     return;
   }
 
-  const deleted = await cardsService.remove(id);
+  const user = currentUser(req);
+  const result = await cardsService.remove(id, user.id, user.role);
 
-  if (!deleted) {
+  if (result === "not-found") {
     res.status(404).json({ error: "Карточка не найдена" });
     return;
   }
 
-  res.status(200).json(deleted);
+  if (result === "forbidden") {
+    res.status(403).json({ error: "Удалять можно только свои карточки" });
+    return;
+  }
+
+  res.status(204).end();
 }
 
 export async function setDone(req: Request<{ id: string }>, res: Response) {
