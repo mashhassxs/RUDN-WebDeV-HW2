@@ -1,13 +1,10 @@
 import express from "express";
-import * as cardsController from "./controllers/cards.controller.ts";
+import { cardsRouter } from "./routes/cards.routes.ts";
 
 const app = express();
 
 app.use(express.json());
-
-app.get("/cards", cardsController.getAll);
-app.post("/cards", cardsController.create);
-app.delete("/cards/:id", cardsController.remove);
+app.use("/cards", cardsRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: `Такого пути нет: ${req.method} ${req.url}` });
