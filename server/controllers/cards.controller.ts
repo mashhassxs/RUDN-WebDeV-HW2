@@ -12,8 +12,22 @@ export async function create(req: Request, res: Response) {
   res.status(201).json(card);
 }
 
+function readCardId(value: string): number | null {
+  const id = Number(value);
+  if (!Number.isInteger(id) || id <= 0) {
+    return null;
+  }
+  return id;
+}
+
 export async function remove(req: Request<{ id: string }>, res: Response) {
-  const deleted = await cardsService.remove(req.params.id);
+  const id = readCardId(req.params.id);
+  if (id === null) {
+    res.status(400).json({ error: "id карточки должен быть целым числом" });
+    return;
+  }
+
+  const deleted = await cardsService.remove(id);
 
   if (!deleted) {
     res.status(404).json({ error: "Карточка не найдена" });
@@ -24,7 +38,13 @@ export async function remove(req: Request<{ id: string }>, res: Response) {
 }
 
 export async function setDone(req: Request<{ id: string }>, res: Response) {
-  const card = await cardsService.setDone(req.params.id, req.body.isDone);
+  const id = readCardId(req.params.id);
+  if (id === null) {
+    res.status(400).json({ error: "id карточки должен быть целым числом" });
+    return;
+  }
+
+  const card = await cardsService.setDone(id, req.body.isDone);
 
   if (!card) {
     res.status(404).json({ error: "Карточка не найдена" });
