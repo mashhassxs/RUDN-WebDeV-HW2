@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "dev": "node --watch index.ts"
+    "dev": "node --watch index.ts",
+    "db:reset": "psql -d kanban -f db/schema.sql && psql -d kanban -f db/seed.sql"
   },
   "keywords": [],
   "author": "",
