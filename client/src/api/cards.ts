@@ -16,6 +16,16 @@ export async function createCard(title: string): Promise<Card> {
   return response.json();
 }
 
+export async function setCardDone(id: string, isDone: boolean): Promise<Card> {
+  const response = await fetch(`/api/cards/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ isDone }),
+  });
+  if (!response.ok) throw new Error("Не удалось обновить отметку");
+  return response.json();
+}
+
 export async function deleteCard(id: string): Promise<void> {
   const response = await fetch(`/api/cards/${id}`, {
     method: "DELETE",
